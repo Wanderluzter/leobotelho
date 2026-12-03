@@ -58,20 +58,6 @@ export default function Navigation() {
               Projects
             </Link>
             <Link
-              href="/gallery"
-              className="block text-gray-400 hover:text-white transition-colors py-2 px-2"
-              onClick={() => setIsOpen(false)}
-            >
-              Gallery
-            </Link>
-            <Link
-              href="/posts"
-              className="block text-gray-400 hover:text-white transition-colors py-2 px-2"
-              onClick={() => setIsOpen(false)}
-            >
-              Blog
-            </Link>
-            <Link
               href="/contact"
               className="block text-gray-400 hover:text-white transition-colors py-2 px-2"
               onClick={() => setIsOpen(false)}

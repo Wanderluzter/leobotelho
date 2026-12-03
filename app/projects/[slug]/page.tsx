@@ -1,73 +1,15 @@
-'use client';
-
 import Link from 'next/link';
-import { useParams } from 'next/navigation';
+import { notFound } from 'next/navigation';
+import { projects } from '../data';
 
-interface Project {
-  id: string;
-  title: string;
-  description: string;
-  image: string;
-  link: string;
-  tags: string[];
-  role: string;
-  year: string;
+export function generateStaticParams() {
+  return projects.map((project) => ({ slug: project.slug }));
 }
 
-const projects: Project[] = [
-  {
-    id: '1',
-    title: 'Project One',
-    description: 'A comprehensive project that demonstrates creative problem-solving and technical expertise. This project involved designing and developing a modern web application from concept to launch, incorporating user research, iterative design, and performance optimization.',
-    image: '/project1.jpg',
-    link: 'https://example.com/project1',
-    tags: ['Design', 'Development', 'UI/UX'],
-    role: 'Lead Designer & Developer',
-    year: '2024',
-  },
-  {
-    id: '2',
-    title: 'Project Two',
-    description: 'A strategic initiative that transformed how users interact with digital content. Through careful planning, user testing, and agile development practices, we created a platform that increased engagement by 150% and improved user satisfaction.',
-    image: '/project2.jpg',
-    link: 'https://example.com/project2',
-    tags: ['Strategy', 'Development', 'Analytics'],
-    role: 'Product Lead',
-    year: '2023',
-  },
-  {
-    id: '3',
-    title: 'Project Three',
-    description: 'An innovative solution that leveraged cutting-edge technology to solve real-world challenges. This project showcases our commitment to pushing boundaries and creating meaningful digital experiences that make a difference.',
-    image: '/project3.jpg',
-    link: 'https://example.com/project3',
-    tags: ['Innovation', 'Design', 'Impact'],
-    role: 'Creative Director',
-    year: '2023',
-  },
-];
-
-export default function ProjectDetail() {
-  const params = useParams();
-  const projectId = params.slug as string;
-  
-  const project = projects.find((p) => p.id === projectId);
-
-  if (!project) {
-    return (
-      <div className="min-h-screen bg-black text-white flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="text-4xl font-bold mb-4">Project Not Found</h1>
-          <Link
-            href="/projects"
-            className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded transition-colors duration-200"
-          >
-            Back to Projects
-          </Link>
-        </div>
-      </div>
-    );
-  }
+export default async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const project = projects.find((p) => p.slug === slug);
+  if (!project) notFound();
 
   return (
     <div className="min-h-screen bg-black text-white py-12 px-4 sm:px-6 lg:px-8">
@@ -75,7 +17,7 @@ export default function ProjectDetail() {
         {/* Back Button */}
         <Link
           href="/projects"
-          className="inline-block mb-12 text-blue-400 hover:text-blue-300 transition-colors flex items-center gap-2"
+          className="inline-block mb-12 text-blue-400 hover:text-blue-300 transition-colors"
         >
           ← Back to Projects
         </Link>
@@ -93,45 +35,23 @@ export default function ProjectDetail() {
             ))}
           </div>
           <h1 className="text-5xl md:text-6xl font-bold mb-4">{project.title}</h1>
-          <div className="flex gap-8 text-gray-400 text-sm">
-            <div>
-              <p className="text-gray-500 mb-1">Role</p>
-              <p className="font-semibold text-white">{project.role}</p>
-            </div>
-            <div>
-              <p className="text-gray-500 mb-1">Year</p>
-              <p className="font-semibold text-white">{project.year}</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Project Image */}
-        <div className="mb-16 rounded-lg overflow-hidden bg-gray-700 h-96 flex items-center justify-center">
-          <span className="text-gray-400 text-xl">{project.title}</span>
+          <p className="text-gray-400 text-lg">{project.summary}</p>
         </div>
 
         {/* Project Details */}
         <div className="grid md:grid-cols-3 gap-12 mb-16">
           <div className="md:col-span-2">
             <h2 className="text-2xl font-bold mb-4">Overview</h2>
-            <p className="text-gray-300 text-lg leading-relaxed mb-8">
-              {project.description}
-            </p>
+            <p className="text-gray-300 text-lg leading-relaxed mb-8">{project.description}</p>
 
-            <h2 className="text-2xl font-bold mb-4">Key Highlights</h2>
+            <h2 className="text-2xl font-bold mb-4">Highlights</h2>
             <ul className="space-y-3 text-gray-300">
-              <li className="flex gap-3">
-                <span className="text-blue-400">✓</span>
-                <span>Innovative design approach that simplified user workflows</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="text-blue-400">✓</span>
-                <span>Performance optimization resulted in 40% faster load times</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="text-blue-400">✓</span>
-                <span>Comprehensive testing ensuring 99.9% uptime</span>
-              </li>
+              {project.highlights.map((item) => (
+                <li key={item} className="flex gap-3">
+                  <span className="text-blue-400">✓</span>
+                  <span>{item}</span>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -139,25 +59,16 @@ export default function ProjectDetail() {
             <h3 className="text-lg font-bold mb-6">Project Details</h3>
             <div className="bg-gray-800 rounded-lg p-6 space-y-6">
               <div>
-                <p className="text-gray-500 text-sm mb-2">Categories</p>
-                <div className="flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="bg-gray-700 text-gray-300 text-xs px-2 py-1 rounded"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+                <p className="text-gray-500 text-sm mb-2">Category</p>
+                <p className="text-white font-semibold">{project.category}</p>
               </div>
               <div>
                 <p className="text-gray-500 text-sm mb-2">Status</p>
-                <p className="text-white font-semibold">Completed</p>
+                <p className="text-white font-semibold">{project.status}</p>
               </div>
               <div>
-                <p className="text-gray-500 text-sm mb-2">Team Size</p>
-                <p className="text-white font-semibold">3-5 members</p>
+                <p className="text-gray-500 text-sm mb-2">Year</p>
+                <p className="text-white font-semibold">{project.year}</p>
               </div>
             </div>
           </div>
@@ -166,18 +77,18 @@ export default function ProjectDetail() {
         {/* Action Buttons */}
         <div className="flex gap-4 flex-wrap">
           <a
-            href={project.link}
+            href={project.repo}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded transition-colors"
           >
-            View Live Project →
+            View code on GitHub →
           </a>
           <Link
             href="/projects"
             className="inline-block bg-gray-800 hover:bg-gray-700 text-white font-semibold py-3 px-8 rounded transition-colors border border-gray-700"
           >
-            Back to Portfolio
+            Back to Projects
           </Link>
         </div>
       </div>

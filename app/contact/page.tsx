@@ -29,17 +29,17 @@ export default function Contact() {
   const contactInfo = [
     {
       title: 'Email',
-      value: 'hello@example.com',
+      value: 'leobotelho27@outlook.com',
       icon: '✉️',
     },
     {
       title: 'Location',
-      value: 'San Francisco, CA',
+      value: 'São Paulo, Brazil',
       icon: '📍',
     },
     {
-      title: 'Social',
-      value: '@yourhandle',
+      title: 'LinkedIn',
+      value: 'linkedin.com/in/leojosé',
       icon: '🔗',
     },
   ];

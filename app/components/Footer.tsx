@@ -12,7 +12,7 @@ export default function Footer() {
         <div className="flex justify-between items-center h-16">
           {/* Year / Copyright */}
           <div className="text-gray-500 text-sm">
-            © 2026 Wanderlust. All rights reserved.
+            © 2026 Leo Botelho
           </div>
 
           {/* Toggle Button */}
@@ -39,17 +39,17 @@ export default function Footer() {
             <div>
               <h3 className="text-white font-semibold mb-3">Connect</h3>
               <div className="flex gap-4">
-                <a href="#" className="text-gray-400 hover:text-blue-400 transition-colors">
-                  Twitter
-                </a>
-                <a href="#" className="text-gray-400 hover:text-blue-400 transition-colors">
-                  GitHub
-                </a>
-                <a href="#" className="text-gray-400 hover:text-blue-400 transition-colors">
+                <a href="https://www.linkedin.com/in/leojos%C3%A9/" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
                   LinkedIn
                 </a>
-                <a href="#" className="text-gray-400 hover:text-blue-400 transition-colors">
-                  YouTube
+                <a href="https://github.com/Wanderluzter" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
+                  GitHub
+                </a>
+                <a href="mailto:leobotelho27@outlook.com" className="text-gray-400 hover:text-blue-400 transition-colors">
+                  Email
+                </a>
+                <a href="https://wanderluzter.itch.io" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
+                  Wanderluzter (games &amp; creative)
                 </a>
               </div>
             </div>

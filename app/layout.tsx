@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Wanderlust",
-  description: "Minimalist portfolio and blog",
+  title: "Leo Botelho · Data & AI Analyst",
+  description: "Portfolio of Leo Botelho: data, machine learning and AI projects.",
 };
 
 export default function RootLayout({

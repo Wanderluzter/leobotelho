@@ -7,7 +7,7 @@ export default function GalleryItem({ params }: { params: { slug: string } }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-6">
             <h2 className="text-2xl font-bold text-white tracking-wider">
-              WANDERLUST
+              LEO BOTELHO
             </h2>
             <nav className="space-x-8">
               <a
@@ -64,7 +64,7 @@ export default function GalleryItem({ params }: { params: { slug: string } }) {
       <footer className="bg-black border-t border-gray-600">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <p className="text-center text-gray-600 uppercase text-sm">
-            &copy; 2023 Wanderlust. All rights reserved.
+            &copy; 2026 Leo Botelho
           </p>
         </div>
       </footer>

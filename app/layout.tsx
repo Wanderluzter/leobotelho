@@ -4,6 +4,7 @@ import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
 import ScrollProgress from "./components/ScrollProgress";
 import PointerGlow from "./components/PointerGlow";
+import { LanguageProvider } from "./i18n/LanguageProvider";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -18,7 +19,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Leo Botelho · Data & AI Analyst",
-  description: "Portfolio of Leo Botelho: data, machine learning and AI projects.",
+  description: "Portfolio of Leo Botelho: data, machine learning and AI projects. Portfólio de Leo Botelho: projetos de dados, machine learning e IA.",
 };
 
 export default function RootLayout({
@@ -32,13 +33,15 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="grain relative isolate min-h-screen flex flex-col bg-black text-white">
-        <ScrollProgress />
-        <PointerGlow />
-        <Navigation />
-        <main className="flex-1 pt-16">
-          {children}
-        </main>
-        <Footer />
+        <LanguageProvider>
+          <ScrollProgress />
+          <PointerGlow />
+          <Navigation />
+          <main className="flex-1 pt-16">
+            {children}
+          </main>
+          <Footer />
+        </LanguageProvider>
       </body>
     </html>
   );

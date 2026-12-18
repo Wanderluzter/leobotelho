@@ -1,21 +1,21 @@
+'use client';
 //Página sobre Leo Botelho
+
 import CountUp from '../components/CountUp';
 import Reveal from '../components/Reveal';
 import { projects } from '../projects/data';
+import { useLang } from '../i18n/LanguageProvider';
 
 export default function About() {
+  const { t } = useLang();
   const skills = ['SQL & PL/SQL', 'Python', 'Databricks', 'Machine Learning', 'LLMs & RAG'];
   const stats = [
-    { label: 'Public Projects', value: projects.length },
-    { label: 'Languages', value: 'PT · EN' },
-    { label: 'Focus', value: 'Data & AI' },
+    { label: t.about.stats.projects, value: projects.length },
+    { label: t.about.stats.languages, value: 'PT · EN' },
+    { label: t.about.stats.focus, value: t.about.focusValue },
   ];
 
-  const journey = [
-    { year: '2026', title: 'Postgraduate in AI – FIAP', text: 'A.I. Scientist program: machine learning, LLMs, RAG and data pipelines (Tech Challenges).' },
-    { year: '2025', title: 'Technical Assistant III – DETRAN-SP', text: 'Data and AI: unified databases, Databricks dashboards, ML models and RAG solutions.' },
-    { year: '2025', title: 'Systems Analysis and Development – FIAP', text: 'Technologist degree, completed in December 2025.' },
-  ];
+  const journey = t.about.journey;
 
   return (
     <div className="px-4 py-16 sm:px-6 lg:px-8">
@@ -23,20 +23,15 @@ export default function About() {
         {/* Hero Section */}
         <div className="mb-24 grid items-center gap-12 md:grid-cols-2">
           <div>
-            <p className="mb-4 animate-fade-up font-mono text-xs uppercase tracking-[0.3em] text-blue-500">// Who I am</p>
+            <p className="mb-4 animate-fade-up font-mono text-xs uppercase tracking-[0.3em] text-blue-500">{t.about.eyebrow}</p>
             <h1 className="mb-6 animate-fade-up text-5xl font-bold tracking-tight text-white [animation-delay:80ms] md:text-6xl">
-              About Me
+              {t.about.title}
             </h1>
             <p className="mb-4 animate-fade-up text-lg leading-relaxed text-gray-400 [animation-delay:160ms]">
-              I&apos;m Leo Botelho, a Data &amp; AI Analyst in São Paulo. At DETRAN-SP I work with
-              unified databases, dashboards, machine learning models and RAG solutions that
-              support decision-making.
+              {t.about.p1}
             </p>
             <p className="animate-fade-up text-lg leading-relaxed text-gray-400 [animation-delay:240ms]">
-              Postgraduate student in Artificial Intelligence at FIAP, with a degree in Systems
-              Analysis and Development. I like turning data into clear recommendations for
-              people who are not technical. My games and creative work live under the name
-              Wanderluzter.
+              {t.about.p2}
             </p>
           </div>
 
@@ -60,8 +55,8 @@ export default function About() {
                   </span>
                   <pre className="relative whitespace-pre-wrap text-sm leading-7 text-gray-400">
                     <span className="text-blue-400">const</span> <span className="text-white">leo</span> = {'{'}
-                    {'\n'}  role: <span className="text-emerald-300">&quot;Data &amp; AI Analyst&quot;</span>,
-                    {'\n'}  base: <span className="text-emerald-300">&quot;São Paulo, Brazil&quot;</span>,
+                    {'\n'}  role: <span className="text-emerald-300">&quot;{t.about.card.role}&quot;</span>,
+                    {'\n'}  base: <span className="text-emerald-300">&quot;{t.about.card.base}&quot;</span>,
                     {'\n'}  stack: [<span className="text-emerald-300">&quot;SQL&quot;</span>, <span className="text-emerald-300">&quot;Python&quot;</span>, <span className="text-emerald-300">&quot;Databricks&quot;</span>],
                     {'\n'}  alias: <span className="text-emerald-300">&quot;Wanderluzter&quot;</span>,
                     {'\n'}{'}'}<span className="ml-1 inline-block h-4 w-2 translate-y-0.5 animate-blink bg-blue-500" aria-hidden="true" />
@@ -87,7 +82,7 @@ export default function About() {
         {/* Skills */}
         <div className="mb-24">
           <Reveal>
-            <h2 className="mb-8 text-3xl font-bold text-white">Skills &amp; Expertise</h2>
+            <h2 className="mb-8 text-3xl font-bold text-white">{t.about.skillsTitle}</h2>
           </Reveal>
           <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
             {skills.map((skill, idx) => (
@@ -105,7 +100,7 @@ export default function About() {
         {/* Timeline */}
         <div>
           <Reveal>
-            <h2 className="mb-10 text-3xl font-bold text-white">Journey</h2>
+            <h2 className="mb-10 text-3xl font-bold text-white">{t.about.journeyTitle}</h2>
           </Reveal>
           <ol className="relative ml-3 border-l border-white/10 sm:ml-28">
             {journey.map((item, i) => (

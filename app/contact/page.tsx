@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Reveal from '../components/Reveal';
+import { useLang } from '../i18n/LanguageProvider';
 
 const EMAIL = 'leobotelho27@outlook.com';
 
@@ -18,6 +19,7 @@ const icons = {
 };
 
 export default function Contact() {
+  const { t } = useLang();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -57,14 +59,14 @@ export default function Contact() {
 
   const contactInfo = [
     {
-      title: 'Email',
+      title: t.contact.email,
       value: EMAIL,
       href: `mailto:${EMAIL}`,
       icon: icons.email,
     },
     {
-      title: 'Location',
-      value: 'São Paulo, Brazil',
+      title: t.contact.location,
+      value: t.contact.locationValue,
       href: undefined,
       icon: icons.location,
     },
@@ -83,9 +85,9 @@ export default function Contact() {
   ];
 
   const fields = [
-    { name: 'name', label: 'Name', type: 'text', placeholder: 'Your name' },
-    { name: 'email', label: 'Email', type: 'email', placeholder: 'your@email.com' },
-    { name: 'subject', label: 'Subject', type: 'text', placeholder: 'What is this about?' },
+    { name: 'name', label: t.contact.name, type: 'text', placeholder: t.contact.namePh },
+    { name: 'email', label: t.contact.email, type: 'email', placeholder: t.contact.emailPh },
+    { name: 'subject', label: t.contact.subject, type: 'text', placeholder: t.contact.subjectPh },
   ] as const;
 
   const inputClass =
@@ -96,13 +98,12 @@ export default function Contact() {
       <div className="mx-auto max-w-6xl">
         {/* Header */}
         <div className="mb-16 text-center md:text-left">
-          <p className="mb-4 animate-fade-up font-mono text-xs uppercase tracking-[0.3em] text-blue-500">// Say hello</p>
+          <p className="mb-4 animate-fade-up font-mono text-xs uppercase tracking-[0.3em] text-blue-500">{t.contact.eyebrow}</p>
           <h1 className="mb-4 animate-fade-up text-5xl font-bold tracking-tight text-white [animation-delay:80ms] md:text-6xl">
-            Get in Touch
+            {t.contact.title}
           </h1>
           <p className="max-w-2xl animate-fade-up text-lg text-gray-400 [animation-delay:160ms]">
-            I&apos;m always interested in hearing about new projects and opportunities.
-            Feel free to reach out!
+            {t.contact.intro}
           </p>
         </div>
 
@@ -133,14 +134,14 @@ export default function Contact() {
 
               <div>
                 <label htmlFor="message" className="mb-2 block font-mono text-xs uppercase tracking-widest text-gray-400">
-                  Message
+                  {t.contact.message}
                 </label>
                 <textarea
                   id="message"
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
-                  placeholder="Your message..."
+                  placeholder={t.contact.messagePh}
                   rows={6}
                   className={`${inputClass} resize-none`}
                   required
@@ -153,13 +154,13 @@ export default function Contact() {
               >
                 <span className="absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
                 <span className="relative flex items-center justify-center gap-2">
-                  Send Message
+                  {t.contact.send}
                   <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
                 </span>
               </button>
 
               <p className="min-h-5 text-center text-sm text-gray-500" aria-live="polite">
-                {status === 'opened' && 'Your email app should open with the message ready to send.'}
+                {status === 'opened' && t.contact.opened}
               </p>
             </form>
           </Reveal>
@@ -204,13 +205,13 @@ export default function Contact() {
                 className="w-full rounded-xl border border-dashed border-white/15 p-4 font-mono text-xs uppercase tracking-widest text-gray-400 transition-all hover:border-blue-500/50 hover:text-white active:scale-[0.98]"
                 aria-live="polite"
               >
-                {copied ? '✓ Email copied' : 'Copy email address'}
+                {copied ? t.contact.copied : t.contact.copy}
               </button>
             </Reveal>
 
             {/* Additional Info */}
             <Reveal delay={400} className="mt-8 border-t border-white/10 pt-8">
-              <h3 className="mb-4 font-mono text-xs uppercase tracking-widest text-gray-500">Connect</h3>
+              <h3 className="mb-4 font-mono text-xs uppercase tracking-widest text-gray-500">{t.contact.connect}</h3>
               <div className="flex flex-wrap gap-3">
                 {socials.map((social) => (
                   <a

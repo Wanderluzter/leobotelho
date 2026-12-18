@@ -1,4 +1,25 @@
 export type ProjectCategory = 'Data & ML' | 'AI apps' | 'Side projects';
+export type ProjectStatus = 'Completed' | 'In progress' | 'Prototype';
+
+/** A screenshot shown in the project's gallery. Put the file in public/projects/<slug>/. */
+export interface ProjectImage {
+  /** Path from the public folder, e.g. '/projects/neos/feed.png'. */
+  src: string;
+  /** Short description of the image, in English and Portuguese. */
+  alt: { en: string; pt: string };
+}
+
+/** A live version of the app that visitors can open or run inside the page. */
+export interface ProjectDemo {
+  /** Full https address of the running app. */
+  url: string;
+  /**
+   * true: the app runs inside the project page (in a frame).
+   * false: only an "open in a new tab" button is shown. Use false when the
+   * app's site does not allow being embedded in other sites.
+   */
+  embed: boolean;
+}
 
 export interface Project {
   slug: string;
@@ -9,8 +30,19 @@ export interface Project {
   tags: string[];
   category: ProjectCategory;
   repo: string;
-  status: 'Completed' | 'In progress' | 'Prototype';
+  status: ProjectStatus;
   year: string;
+  /** Portuguese version of the texts. A missing title falls back to the English one. */
+  pt: {
+    title?: string;
+    summary: string;
+    description: string;
+    highlights: string[];
+  };
+  /** Optional screenshots for the gallery. */
+  images?: ProjectImage[];
+  /** Optional live demo. */
+  demo?: ProjectDemo;
 }
 
 const GH = 'https://github.com/Wanderluzter/';
@@ -32,6 +64,15 @@ export const projects: Project[] = [
     repo: GH + 'tech-challenge-4',
     status: 'Completed',
     year: '2026',
+    pt: {
+      summary: "Gestores fazem perguntas em linguagem natural e recebem respostas baseadas em ~99 mil avaliações reais de e-commerce.",
+      description: "Ferramenta de perguntas e respostas sobre cerca de 99 mil avaliações de clientes do dataset de e-commerce da Olist. As respostas vêm apenas de avaliações reais, usando geração aumentada por recuperação (RAG), e a qualidade das respostas é avaliada. Tech Challenge da FIAP.",
+      highlights: [
+        "Recuperação sobre ~99 mil avaliações, então toda resposta se apoia em texto real de clientes",
+        "Perguntas em linguagem natural, pensadas para gestores não técnicos",
+        "Avaliação da qualidade das respostas",
+      ],
+    },
   },
   {
     slug: 'predictive-nps',
@@ -49,6 +90,16 @@ export const projects: Project[] = [
     repo: GH + 'techchallenge1',
     status: 'Completed',
     year: '2026',
+    pt: {
+      title: "NPS Preditivo",
+      summary: "Descobre quais fatores operacionais movem a satisfação do cliente e prevê o NPS antes da pesquisa.",
+      description: "Análise exploratória dos fatores operacionais da satisfação do cliente, como atrasos na entrega e contatos com o suporte, mais um modelo que prevê o NPS. Os resultados viram recomendações para logística e atendimento. Tech Challenge da FIAP.",
+      highlights: [
+        "Análise exploratória dos fatores de satisfação",
+        "Modelo preditivo construído com scikit-learn",
+        "Achados traduzidos em recomendações de negócio",
+      ],
+    },
   },
   {
     slug: 'literacy-data-pipeline',
@@ -66,6 +117,16 @@ export const projects: Project[] = [
     repo: GH + 'techchallenge2',
     status: 'Completed',
     year: '2026',
+    pt: {
+      title: "Pipeline de Dados de Alfabetização",
+      summary: "Pipeline em nuvem que junta dados educacionais do INEP com fontes territoriais e socioeconômicas.",
+      description: "Desenho de um pipeline de dados em nuvem que combina dados educacionais do INEP com fontes territoriais e socioeconômicas: ingestão, padronização, camada analítica, monitoramento e controle de custos. Tech Challenge da FIAP.",
+      highlights: [
+        "Ingestão e padronização de dados públicos de educação",
+        "Camada analítica pronta para BI e ML",
+        "Monitoramento e controle de custos",
+      ],
+    },
   },
   {
     slug: 'literacy-prediction',
@@ -79,6 +140,15 @@ export const projects: Project[] = [
     repo: GH + 'tech-challenge-fase3',
     status: 'In progress',
     year: '2026',
+    pt: {
+      title: "Previsão de Alfabetização",
+      summary: "Modelo de ML que prevê resultados de alfabetização a partir da camada analítica do pipeline.",
+      description: "Modelo de machine learning que prevê resultados de alfabetização no Brasil, construído sobre a camada analítica do Pipeline de Dados de Alfabetização. Tech Challenge da FIAP.",
+      highlights: [
+        "Construído sobre o Pipeline de Dados de Alfabetização",
+        "Modelo supervisionado feito com scikit-learn",
+      ],
+    },
   },
   {
     slug: 'neos',
@@ -96,6 +166,15 @@ export const projects: Project[] = [
     repo: GH + 'neos',
     status: 'Prototype',
     year: '2026',
+    pt: {
+      summary: "Pipeline de notícias: coleta feeds RSS, um LLM classifica cada matéria e um dashboard mostra tudo.",
+      description: "Coleta notícias de feeds RSS e extrai o texto completo. Um LLM (via OpenRouter) escreve um resumo e marca cada matéria com assunto, sentimento, intenção e um rótulo de verificabilidade com confiança. Um dashboard web tem feed, gráficos com filtros, calendário com resumo diário, um agente que sugere e valida novas fontes e alertas por palavra-chave.",
+      highlights: [
+        "Classificação por LLM: resumo, sentimento, intenção e verificabilidade",
+        "Agente de descoberta de fontes que checa cada feed sugerido antes de mostrar",
+        "Dashboard com filtros, calendário e alertas por palavra-chave",
+      ],
+    },
   },
   {
     slug: 'prod-analyzer',
@@ -113,6 +192,15 @@ export const projects: Project[] = [
     repo: GH + 'prod-analyzer',
     status: 'Prototype',
     year: '2026',
+    pt: {
+      summary: "Pesquisa um produto na web: preços, especificações oficiais, avaliações, comparação e alertas de preço.",
+      description: "Digite um produto e receba um \"dossiê\": preços em várias lojas com links, especificações técnicas tiradas do site oficial da marca quando possível, resumo das avaliações com prós e contras e uma nota de 0 a 10. Compara de 2 a 6 produtos lado a lado e mantém alertas de preço. Usa LLMs com busca na web via OpenRouter.",
+      highlights: [
+        "Preços de várias lojas, com links",
+        "Especificações priorizadas do site oficial da marca",
+        "Comparação lado a lado de até 6 produtos e alertas de preço",
+      ],
+    },
   },
   {
     slug: 'eschool',
@@ -130,6 +218,15 @@ export const projects: Project[] = [
     repo: GH + 'eschool',
     status: 'Prototype',
     year: '2026',
+    pt: {
+      summary: "Plataforma de aprendizado com agentes tutores de IA, glossário, trilhas e ferramentas de estudo.",
+      description: "Plataforma de aprendizado multidisciplinar. Um agente orquestrador encaminha as perguntas para tutores por matéria (Matemática, História, Filosofia) que ensinam de forma socrática. Tem glossário com uma página por termo, trilhas de aprendizado montadas como grafos de pré-requisitos, atividades práticas, bloco de notas e ferramentas: calculadora, mapa-múndi interativo e tabela periódica.",
+      highlights: [
+        "Agente orquestrador e agentes de IA especialistas por matéria",
+        "Trilhas como grafos de pré-requisitos, com atividades",
+        "Mapa-múndi e tabela periódica feitos com datasets públicos",
+      ],
+    },
   },
   {
     slug: 'hearth',
@@ -147,6 +244,15 @@ export const projects: Project[] = [
     repo: GH + 'home',
     status: 'Prototype',
     year: '2026',
+    pt: {
+      summary: "Gestor da casa com um mordomo de IA que age dentro de todos os módulos.",
+      description: "Um só lugar para a casa: pessoas e pets, tarefas com recorrência e relatório de divisão de esforço, calendário, lista de compras compartilhada, contas lidas de uma foto por IA, dispositivos inteligentes e uma planta da casa com arrastar e soltar. O assistente Mordomo usa ferramentas para criar tarefas, atualizar compras e o calendário, controlar dispositivos e marcar contas como pagas. Contas de crianças nunca veem contas ou documentos.",
+      highlights: [
+        "Assistente de IA com uso de ferramentas no app inteiro",
+        "Leitura de contas a partir de uma foto",
+        "Acesso por papel para contas de crianças",
+      ],
+    },
   },
   {
     slug: 'mud',
@@ -164,6 +270,15 @@ export const projects: Project[] = [
     repo: GH + 'pj-mud',
     status: 'Prototype',
     year: '2026',
+    pt: {
+      summary: "Motor de RPG de texto multijogador: o motor cuida das regras, a IA só narra.",
+      description: "Motor de campanhas para um RPG de texto multijogador. O mestre define o mundo, a lore, classes, itens, criaturas, personagens e como a IA se comporta. O motor aplica todas as regras (dados, fome, combate, níveis) e a IA, via OpenRouter, só narra usando o que o mestre permitiu.",
+      highlights: [
+        "Console do mestre com mundo, classes, itens e configurações da IA",
+        "Motor de regras determinístico, IA usada só para narrar",
+        "Campanhas em que os jogadores entram com um código",
+      ],
+    },
   },
   {
     slug: 'persona',
@@ -177,6 +292,15 @@ export const projects: Project[] = [
     repo: GH + 'persona',
     status: 'Prototype',
     year: '2026',
+    pt: {
+      summary: "Blog pessoal com editor de posts em blocos e um estúdio de administração.",
+      description: "Blog pessoal com página inicial, lista de posts com filtros e uma página por post. Os posts são montados com blocos (texto, imagem, galeria, vídeo, citação, código, colunas, botão, HTML) e cada post tem estilo próprio. Inclui estúdio de administração com login, RSS e sitemap.",
+      highlights: [
+        "Editor de posts em blocos",
+        "Estúdio de administração com autenticação",
+        "Feed RSS e sitemap",
+      ],
+    },
   },
   {
     slug: 'nihongo',
@@ -189,7 +313,33 @@ export const projects: Project[] = [
     repo: GH + 'nihongo',
     status: 'Prototype',
     year: '2026',
+    pt: {
+      summary: "App desktop para estudar japonês com base no Minna no Nihongo I.",
+      description: "App desktop para estudar japonês, seguindo o livro Minna no Nihongo I, empacotado com Tauri.",
+      highlights: [
+        "Organizado pelas lições do Minna no Nihongo I",
+        "Roda como app desktop com Tauri",
+      ],
+    },
   },
 ];
 
 export const categories: ProjectCategory[] = ['Data & ML', 'AI apps', 'Side projects'];
+
+/** The project's texts in the chosen language. */
+export function localize(project: Project, lang: 'en' | 'pt') {
+  if (lang === 'pt') {
+    return {
+      title: project.pt.title ?? project.title,
+      summary: project.pt.summary,
+      description: project.pt.description,
+      highlights: project.pt.highlights,
+    };
+  }
+  return {
+    title: project.title,
+    summary: project.summary,
+    description: project.description,
+    highlights: project.highlights,
+  };
+}

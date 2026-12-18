@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import Reveal from '../../components/Reveal';
 import { projects } from '../data';
 
 export function generateStaticParams() {
@@ -8,89 +9,125 @@ export function generateStaticParams() {
 
 export default async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const project = projects.find((p) => p.slug === slug);
-  if (!project) notFound();
+  const index = projects.findIndex((p) => p.slug === slug);
+  if (index === -1) notFound();
+  const project = projects[index];
+  const prev = projects[(index - 1 + projects.length) % projects.length];
+  const next = projects[(index + 1) % projects.length];
+
+  const details = [
+    { label: 'Category', value: project.category },
+    { label: 'Status', value: project.status },
+    { label: 'Year', value: project.year },
+  ];
 
   return (
-    <div className="min-h-screen bg-black text-white py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto">
+    <div className="px-4 py-16 text-white sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-4xl">
         {/* Back Button */}
         <Link
           href="/projects"
-          className="inline-block mb-12 text-blue-400 hover:text-blue-300 transition-colors"
+          className="group mb-12 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-blue-400 transition-colors hover:text-blue-300"
         >
-          ← Back to Projects
+          <span className="transition-transform duration-300 group-hover:-translate-x-1">←</span>
+          Back to Projects
         </Link>
 
         {/* Hero Section */}
-        <div className="mb-12">
-          <div className="flex gap-2 mb-4 flex-wrap">
+        <div className="mb-14">
+          <div className="mb-5 flex animate-fade-up flex-wrap gap-2">
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="bg-blue-600/20 text-blue-400 text-xs font-semibold px-3 py-1 rounded-full"
+                className="rounded-full border border-blue-500/30 bg-blue-600/10 px-3 py-1 font-mono text-xs font-semibold text-blue-300"
               >
                 {tag}
               </span>
             ))}
           </div>
-          <h1 className="text-5xl md:text-6xl font-bold mb-4">{project.title}</h1>
-          <p className="text-gray-400 text-lg">{project.summary}</p>
+          <h1 className="mb-5 animate-fade-up text-5xl font-bold tracking-tight [animation-delay:80ms] md:text-6xl">
+            {project.title}
+          </h1>
+          <p className="max-w-2xl animate-fade-up text-lg text-gray-400 [animation-delay:160ms]">{project.summary}</p>
         </div>
 
         {/* Project Details */}
-        <div className="grid md:grid-cols-3 gap-12 mb-16">
+        <div className="mb-16 grid gap-12 md:grid-cols-3">
           <div className="md:col-span-2">
-            <h2 className="text-2xl font-bold mb-4">Overview</h2>
-            <p className="text-gray-300 text-lg leading-relaxed mb-8">{project.description}</p>
+            <Reveal>
+              <h2 className="mb-4 font-mono text-sm uppercase tracking-[0.3em] text-gray-500">Overview</h2>
+              <p className="mb-12 text-lg leading-relaxed text-gray-300">{project.description}</p>
+            </Reveal>
 
-            <h2 className="text-2xl font-bold mb-4">Highlights</h2>
-            <ul className="space-y-3 text-gray-300">
-              {project.highlights.map((item) => (
-                <li key={item} className="flex gap-3">
-                  <span className="text-blue-400">✓</span>
-                  <span>{item}</span>
-                </li>
+            <Reveal delay={100}>
+              <h2 className="mb-4 font-mono text-sm uppercase tracking-[0.3em] text-gray-500">Highlights</h2>
+              <ul className="space-y-3 text-gray-300">
+                {project.highlights.map((item) => (
+                  <li
+                    key={item}
+                    className="flex gap-3 rounded-lg border border-white/5 bg-white/[0.02] p-4 transition-colors hover:border-blue-500/30 hover:bg-blue-500/5"
+                  >
+                    <span className="text-blue-400">✓</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
+
+          <Reveal delay={150}>
+            <h3 className="mb-4 font-mono text-sm uppercase tracking-[0.3em] text-gray-500">Project Details</h3>
+            <div className="divide-y divide-white/5 rounded-xl border border-white/10 bg-white/[0.03] backdrop-blur md:sticky md:top-24">
+              {details.map((d) => (
+                <div key={d.label} className="p-5">
+                  <p className="mb-1 font-mono text-[11px] uppercase tracking-widest text-gray-500">{d.label}</p>
+                  <p className="font-semibold text-white">{d.value}</p>
+                </div>
               ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-lg font-bold mb-6">Project Details</h3>
-            <div className="bg-gray-800 rounded-lg p-6 space-y-6">
-              <div>
-                <p className="text-gray-500 text-sm mb-2">Category</p>
-                <p className="text-white font-semibold">{project.category}</p>
-              </div>
-              <div>
-                <p className="text-gray-500 text-sm mb-2">Status</p>
-                <p className="text-white font-semibold">{project.status}</p>
-              </div>
-              <div>
-                <p className="text-gray-500 text-sm mb-2">Year</p>
-                <p className="text-white font-semibold">{project.year}</p>
-              </div>
             </div>
-          </div>
+          </Reveal>
         </div>
 
         {/* Action Buttons */}
-        <div className="flex gap-4 flex-wrap">
+        <Reveal className="mb-20 flex flex-wrap gap-4">
           <a
             href={project.repo}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded transition-colors"
+            className="group inline-flex items-center gap-2 rounded-md bg-blue-600 px-8 py-3 font-semibold text-white shadow-[0_10px_40px_-10px_rgba(59,130,246,0.6)] transition-all hover:bg-blue-500 active:scale-95"
           >
-            View code on GitHub →
+            View code on GitHub
+            <span className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
           </a>
           <Link
             href="/projects"
-            className="inline-block bg-gray-800 hover:bg-gray-700 text-white font-semibold py-3 px-8 rounded transition-colors border border-gray-700"
+            className="inline-flex items-center rounded-md border border-white/15 bg-white/5 px-8 py-3 font-semibold text-white transition-all hover:border-white/40 hover:bg-white/10 active:scale-95"
           >
             Back to Projects
           </Link>
-        </div>
+        </Reveal>
+
+        {/* Previous / next project */}
+        <nav className="grid gap-4 border-t border-white/10 pt-10 sm:grid-cols-2" aria-label="More projects">
+          <Link
+            href={`/projects/${prev.slug}`}
+            className="group rounded-xl border border-white/10 p-5 transition-all hover:-translate-y-0.5 hover:border-white/30"
+          >
+            <p className="mb-1 font-mono text-[11px] uppercase tracking-widest text-gray-500">
+              <span className="inline-block transition-transform group-hover:-translate-x-1">←</span> Previous
+            </p>
+            <p className="font-semibold text-white transition-colors group-hover:text-blue-400">{prev.title}</p>
+          </Link>
+          <Link
+            href={`/projects/${next.slug}`}
+            className="group rounded-xl border border-white/10 p-5 text-right transition-all hover:-translate-y-0.5 hover:border-white/30"
+          >
+            <p className="mb-1 font-mono text-[11px] uppercase tracking-widest text-gray-500">
+              Next <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
+            </p>
+            <p className="font-semibold text-white transition-colors group-hover:text-blue-400">{next.title}</p>
+          </Link>
+        </nav>
       </div>
     </div>
   );

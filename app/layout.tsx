@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
+import ScrollProgress from "./components/ScrollProgress";
+import PointerGlow from "./components/PointerGlow";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -29,9 +31,11 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-screen flex flex-col bg-black text-white">
+      <body className="grain relative isolate min-h-screen flex flex-col bg-black text-white">
+        <ScrollProgress />
+        <PointerGlow />
         <Navigation />
-        <main className="flex-1 pt-16 pb-16">
+        <main className="flex-1 pt-16">
           {children}
         </main>
         <Footer />

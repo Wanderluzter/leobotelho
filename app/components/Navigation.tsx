@@ -3,18 +3,21 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useLang } from '../i18n/LanguageProvider';
+import LanguageToggle from '../i18n/LanguageToggle';
 
 const links = [
-  { href: '/', label: 'Home' },
-  { href: '/about', label: 'About' },
-  { href: '/projects', label: 'Projects' },
-  { href: '/contact', label: 'Contact' },
-];
+  { href: '/', key: 'home' },
+  { href: '/about', key: 'about' },
+  { href: '/projects', key: 'projects' },
+  { href: '/contact', key: 'contact' },
+] as const;
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const { t } = useLang();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -67,7 +70,7 @@ export default function Navigation() {
                     active ? 'text-white' : 'text-gray-500 hover:text-white'
                   }`}
                 >
-                  {link.label}
+                  {t.nav[link.key]}
                   <span
                     className={`absolute inset-x-4 -bottom-px h-px origin-left bg-blue-500 transition-transform duration-300 ${
                       active ? 'scale-x-100' : 'scale-x-0'
@@ -76,13 +79,16 @@ export default function Navigation() {
                 </Link>
               );
             })}
+            <LanguageToggle className="ml-4" />
           </div>
 
           {/* Mobile toggle */}
+          <div className="flex items-center gap-3 md:hidden">
+          <LanguageToggle />
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="relative h-10 w-10 text-gray-400 transition-colors hover:text-white md:hidden"
-            aria-label="Toggle navigation"
+            className="relative h-10 w-10 text-gray-400 transition-colors hover:text-white"
+            aria-label={t.nav.toggle}
             aria-expanded={isOpen}
           >
             <span
@@ -101,6 +107,7 @@ export default function Navigation() {
               }`}
             />
           </button>
+          </div>
         </div>
 
         {/* Mobile menu */}
@@ -126,7 +133,7 @@ export default function Navigation() {
                   >
                     <span>
                       <span className="mr-3 text-blue-500">0{i + 1}</span>
-                      {link.label}
+                      {t.nav[link.key]}
                     </span>
                     {active && <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />}
                   </Link>

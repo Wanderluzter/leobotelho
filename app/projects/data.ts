@@ -202,6 +202,7 @@ export const projects: Project[] = [
         "Comparação lado a lado de até 6 produtos e alertas de preço",
       ],
     },
+    demo: { url: 'https://prod-analyzer.vercel.app/', embed: true },
   },
   {
     slug: 'eschool',

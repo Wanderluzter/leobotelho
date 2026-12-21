@@ -59,7 +59,7 @@ const en = {
       play: 'Play',
       goTo: (n: number, app: string) => `Show screen ${n} (${app})`,
       open: (app: string) => `Open ${app}`,
-      hint: 'Use the arrow keys or swipe to browse. These apps also run live on their project pages.',
+      hint: 'Use the arrow keys, swipe or click a screen at the side to browse. These apps also run live on their project pages.',
     },
   },
   detail: {
@@ -186,7 +186,7 @@ const pt: Dict = {
       play: 'Reproduzir',
       goTo: (n: number, app: string) => `Mostrar a tela ${n} (${app})`,
       open: (app: string) => `Abrir ${app}`,
-      hint: 'Use as setas do teclado ou deslize para navegar. Esses apps também rodam ao vivo na página de cada projeto.',
+      hint: 'Use as setas do teclado, deslize ou clique numa tela ao lado para navegar. Esses apps também rodam ao vivo na página de cada projeto.',
     },
   },
   detail: {

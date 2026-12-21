@@ -232,28 +232,29 @@ export const projects: Project[] = [
   {
     slug: 'hearth',
     title: 'Hearth',
-    summary: 'Household manager with an AI butler that can act inside every module.',
+    summary: 'Household manager for the whole family, with an AI butler that acts inside every module, running live in the browser.',
     description:
-      'One place for a household: people and pets, chores with recurrence and an effort-balance report, a calendar, a shared grocery list, bills read from a photo by AI, smart devices and a drag-and-drop floor plan. The Butler assistant uses tools to create tasks, update groceries and the calendar, control devices and mark bills as paid. Child accounts never see bills or documents.',
+      'One place for a household: people and pets, chores with recurrence and an effort-balance report, a calendar, a shared grocery list, bills read from a photo by AI, smart devices and a drag-and-drop floor plan. The Butler assistant uses tools to create tasks, update groceries and the calendar, control devices and mark bills as paid. Child accounts never see bills or documents. The live demo opens a sample household saved only in your own browser; the Butler and bill reading need an API backend, so they do not answer there.',
     highlights: [
       'AI assistant with tool use across the whole app',
       'Bill capture from a photo',
       'Role-based access for child accounts',
     ],
-    tags: ['React', 'Tailwind', 'LLM tool use'],
+    tags: ['React', 'Tailwind', 'Vite', 'LLM tool use'],
     category: 'AI apps',
     repo: GH + 'home',
     status: 'Prototype',
     year: '2026',
     pt: {
-      summary: "Gestor da casa com um mordomo de IA que age dentro de todos os módulos.",
-      description: "Um só lugar para a casa: pessoas e pets, tarefas com recorrência e relatório de divisão de esforço, calendário, lista de compras compartilhada, contas lidas de uma foto por IA, dispositivos inteligentes e uma planta da casa com arrastar e soltar. O assistente Mordomo usa ferramentas para criar tarefas, atualizar compras e o calendário, controlar dispositivos e marcar contas como pagas. Contas de crianças nunca veem contas ou documentos.",
+      summary: "Gestor da casa para a família toda, com um mordomo de IA que age dentro de todos os módulos, rodando ao vivo no navegador.",
+      description: "Um só lugar para a casa: pessoas e pets, tarefas com recorrência e relatório de divisão de esforço, calendário, lista de compras compartilhada, contas lidas de uma foto por IA, dispositivos inteligentes e uma planta da casa com arrastar e soltar. O assistente Mordomo usa ferramentas para criar tarefas, atualizar compras e o calendário, controlar dispositivos e marcar contas como pagas. Contas de crianças nunca veem contas ou documentos. A demo ao vivo abre uma casa de exemplo guardada só no seu navegador; o Mordomo e a leitura de contas precisam de um backend com a API, então não respondem nela.",
       highlights: [
         "Assistente de IA com uso de ferramentas no app inteiro",
         "Leitura de contas a partir de uma foto",
         "Acesso por papel para contas de crianças",
       ],
     },
+    demo: { url: 'https://home-omega-lovat.vercel.app/', embed: true },
   },
   {
     slug: 'mud',

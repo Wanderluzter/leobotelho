@@ -332,7 +332,6 @@ export const projects: Project[] = [
       ],
     },
   },
-  },
 ];
 
 export const categories: ProjectCategory[] = ['Data & ML', 'AI apps', 'Side projects'];

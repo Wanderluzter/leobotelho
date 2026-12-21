@@ -155,26 +155,27 @@ export const projects: Project[] = [
     title: 'neos',
     summary: 'News pipeline: collects RSS feeds, an LLM classifies each story and a dashboard shows it all.',
     description:
-      'Collects news from RSS feeds and extracts the full text. An LLM (through OpenRouter) writes a summary and tags each story with subject, sentiment, intent and a verifiability label with confidence. A web dashboard has a feed, charts with filters, a calendar with a daily digest, an agent that suggests and validates new sources, and keyword alerts.',
+      'Collects news from RSS feeds and extracts the full text. An LLM (through OpenRouter) writes a summary and tags each story with subject, sentiment, intent and a verifiability label with confidence. The web app is laid out like a newspaper, in light and dark editions: the newest story is the headline, the rest flows in columns, a ticker shows the latest headlines and each story gets a verification stamp. It also has charts with filters, a calendar with a daily digest, an agent that suggests and validates new sources, and keyword alerts. Frontend and FastAPI backend deploy together on Vercel as two services. The live demo uses a temporary database, so it may open empty until someone presses "Atualizar notícias" (update news), and a full run can take a few minutes. The app itself is in Portuguese.',
     highlights: [
       'LLM classification: summary, sentiment, intent and verifiability',
       'Source-discovery agent that checks every suggested feed before showing it',
       'Dashboard with filters, calendar and keyword alerts',
     ],
-    tags: ['Python', 'FastAPI', 'SQLite', 'React', 'TypeScript', 'LLM'],
+    tags: ['Python', 'FastAPI', 'SQLite', 'React', 'TypeScript', 'LLM', 'Vercel'],
     category: 'AI apps',
     repo: GH + 'neos',
     status: 'Prototype',
     year: '2026',
     pt: {
       summary: "Pipeline de notícias: coleta feeds RSS, um LLM classifica cada matéria e um dashboard mostra tudo.",
-      description: "Coleta notícias de feeds RSS e extrai o texto completo. Um LLM (via OpenRouter) escreve um resumo e marca cada matéria com assunto, sentimento, intenção e um rótulo de verificabilidade com confiança. Um dashboard web tem feed, gráficos com filtros, calendário com resumo diário, um agente que sugere e valida novas fontes e alertas por palavra-chave.",
+      description: "Coleta notícias de feeds RSS e extrai o texto completo. Um LLM (via OpenRouter) escreve um resumo e marca cada matéria com assunto, sentimento, intenção e um rótulo de verificabilidade com confiança. O app web tem cara de jornal, em edição clara e noturna: a matéria mais recente vira manchete, o resto segue em colunas, uma faixa mostra as últimas manchetes e cada matéria ganha um carimbo de verificação. Também tem gráficos com filtros, calendário com resumo diário, um agente que sugere e valida novas fontes e alertas por palavra-chave. Frontend e backend FastAPI sobem juntos na Vercel como dois serviços. A demo ao vivo usa um banco temporário, então pode abrir vazia até alguém clicar em \"Atualizar notícias\", e uma rodada completa pode levar alguns minutos.",
       highlights: [
         "Classificação por LLM: resumo, sentimento, intenção e verificabilidade",
         "Agente de descoberta de fontes que checa cada feed sugerido antes de mostrar",
         "Dashboard com filtros, calendário e alertas por palavra-chave",
       ],
     },
+    demo: { url: 'https://neos-teal.vercel.app/', embed: true },
   },
   {
     slug: 'prod-analyzer',

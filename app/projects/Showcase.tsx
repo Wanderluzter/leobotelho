@@ -143,6 +143,13 @@ export default function Showcase() {
 
   const current = slides[index];
 
+  /** Position of slide i relative to the current one, wrapping around: 0 is centred, -1 and 1 are the side previews. */
+  const offsetOf = (i: number) => {
+    let d = (i - index + total) % total;
+    if (d > total / 2) d -= total;
+    return d;
+  };
+
   return (
     <section
       aria-roledescription={t.projects.preview.carousel}
@@ -169,73 +176,88 @@ export default function Showcase() {
         </button>
       </div>
 
-      <div className="relative overflow-hidden rounded-xl border border-white/10 bg-white/5">
-        <div
-          className="flex touch-pan-y transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
-          style={{ transform: `translateX(-${index * 100}%)` }}
-          onPointerDown={onPointerDown}
-          onPointerUp={onPointerUp}
-          onPointerCancel={() => {
-            touchStart.current = null;
-          }}
-          aria-live={playing && !paused ? 'off' : 'polite'}
-        >
-          {slides.map((slide, i) => (
-            <div
-              key={slide.src}
-              role="group"
-              aria-roledescription={t.projects.preview.slide}
-              aria-label={t.projects.preview.slideOf(i + 1, total)}
-              aria-hidden={i !== index}
-              inert={i !== index}
-              className="relative aspect-[16/10] w-full shrink-0"
-            >
-              <Image
-                src={slide.src}
-                alt={`${slide.app}: ${slide.caption[lang]}`}
-                fill
-                sizes="(min-width: 1152px) 1152px, 100vw"
-                priority={i === 0}
-                className="object-cover object-top"
-              />
-            </div>
-          ))}
-        </div>
+      {/* Stage: the current screen in the middle, the previous and next ones peeking at the sides */}
+      <div
+        className="relative overflow-hidden py-2 [--w:84%] md:[--w:72%]"
+        onPointerDown={onPointerDown}
+        onPointerUp={onPointerUp}
+        onPointerCancel={() => {
+          touchStart.current = null;
+        }}
+      >
+        <div className="relative mx-auto aspect-[16/10] w-[var(--w)] touch-pan-y" aria-live={playing && !paused ? 'off' : 'polite'}>
+          {slides.map((slide, i) => {
+            const d = offsetOf(i);
+            const isCurrent = d === 0;
+            const isSide = Math.abs(d) === 1;
+            return (
+              <div
+                key={slide.src}
+                role="group"
+                aria-roledescription={t.projects.preview.slide}
+                aria-label={t.projects.preview.slideOf(i + 1, total)}
+                aria-hidden={!isCurrent}
+                onClick={isSide ? () => go(i) : undefined}
+                className={`absolute inset-0 overflow-hidden rounded-xl border bg-white/5 transition-[transform,opacity,filter,border-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  isCurrent
+                    ? 'z-10 border-white/15 shadow-[0_30px_80px_-20px_rgba(59,130,246,0.35)]'
+                    : 'z-0 border-white/5'
+                } ${isSide ? 'cursor-pointer hover:opacity-70' : ''} ${!isCurrent && !isSide ? 'pointer-events-none' : ''}`}
+                style={{
+                  transform: `translateX(calc(${d} * (100% + 1.25rem))) scale(${isCurrent ? 1 : 0.86})`,
+                  opacity: isCurrent ? 1 : isSide ? 0.45 : 0,
+                  filter: isCurrent ? 'none' : 'saturate(0.7)',
+                }}
+              >
+                <Image
+                  src={slide.src}
+                  alt={`${slide.app}: ${slide.caption[lang]}`}
+                  fill
+                  quality={90}
+                  sizes="(min-width: 1152px) 830px, (min-width: 768px) 72vw, 84vw"
+                  priority={Math.abs(d) <= 1}
+                  draggable={false}
+                  className="select-none object-cover object-top"
+                />
+              </div>
+            );
+          })}
 
-        {/* Caption bar */}
-        <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-3 bg-linear-to-t from-black/90 via-black/70 to-transparent px-4 pb-4 pt-12 sm:px-6">
-          <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-blue-400">
-              {current.app} · {index + 1}/{total}
-            </p>
-            <p className="text-sm text-white sm:text-base">{current.caption[lang]}</p>
-          </div>
-          <Link
-            href={`/projects/${current.slug}`}
-            className="group/btn flex items-center gap-1 rounded-md bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-blue-500 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          {/* Previous / next, on the edges of the current screen */}
+          <button
+            type="button"
+            onClick={() => step(-1)}
+            aria-label={t.projects.preview.prev}
+            className="absolute left-0 top-1/2 z-20 h-11 w-11 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/20 bg-black/70 text-lg text-white backdrop-blur transition-colors hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
           >
-            {t.projects.preview.open(current.app)}
-            <span className="transition-transform group-hover/btn:translate-x-0.5">→</span>
-          </Link>
+            ←
+          </button>
+          <button
+            type="button"
+            onClick={() => step(1)}
+            aria-label={t.projects.preview.next}
+            className="absolute right-0 top-1/2 z-20 h-11 w-11 -translate-y-1/2 translate-x-1/2 rounded-full border border-white/20 bg-black/70 text-lg text-white backdrop-blur transition-colors hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
+          >
+            →
+          </button>
         </div>
+      </div>
 
-        {/* Previous / next */}
-        <button
-          type="button"
-          onClick={() => step(-1)}
-          aria-label={t.projects.preview.prev}
-          className="absolute left-3 top-1/2 h-10 w-10 -translate-y-1/2 rounded-full border border-white/20 bg-black/60 text-lg text-white backdrop-blur transition-colors hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
+      {/* Caption of the current screen */}
+      <div className="mx-auto mt-5 flex w-[84%] flex-wrap items-center justify-between gap-3 md:w-[72%]">
+        <div className="min-w-0">
+          <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-blue-400">
+            {current.app} · {index + 1}/{total}
+          </p>
+          <p className="text-sm text-gray-200 sm:text-base">{current.caption[lang]}</p>
+        </div>
+        <Link
+          href={`/projects/${current.slug}`}
+          className="group/btn flex shrink-0 items-center gap-1 rounded-md bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-blue-500 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
-          ←
-        </button>
-        <button
-          type="button"
-          onClick={() => step(1)}
-          aria-label={t.projects.preview.next}
-          className="absolute right-3 top-1/2 h-10 w-10 -translate-y-1/2 rounded-full border border-white/20 bg-black/60 text-lg text-white backdrop-blur transition-colors hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
-        >
-          →
-        </button>
+          {t.projects.preview.open(current.app)}
+          <span className="transition-transform group-hover/btn:translate-x-0.5">→</span>
+        </Link>
       </div>
 
       {/* Dots */}

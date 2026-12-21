@@ -257,6 +257,33 @@ export const projects: Project[] = [
     demo: { url: 'https://home-omega-lovat.vercel.app/', embed: true },
   },
   {
+    slug: 'nihongo',
+    title: 'Nihongo',
+    summary: 'Study platform for my Japanese course (Minna no Nihongo): classes, assignments and practice the teacher can follow, running live in the browser.',
+    description:
+      'The study and practice platform inside my Japanese classes, following Minna no Nihongo I. Students practice hiragana, katakana (with animated stroke order), vocabulary from lessons 1 to 25 and particles, with spaced repetition. The teacher area has classes with links to the video lesson and the Discord group, assignments, homework and tests with grades, and a lesson schedule; every practice answer is saved to the student\'s account, so the teacher sees who practiced, what each class gets wrong most and how many words each student mastered per lesson. Python API on Vercel with Postgres, temporary passwords that must be changed first and a login attempt limit kept in the database. Accounts are only for my students, so the live window opens on the sign-in screen; the "Estudar sem entrar" (study without signing in) button opens the practice for anyone, saved only in your own browser. The app itself is in Portuguese.',
+    highlights: [
+      'Practice answers saved per student and visible to the teacher, by class and by lesson',
+      'Classes, assignments, grades and a lesson schedule with video and Discord links',
+      'Spaced repetition for kana, vocabulary and particles, also usable without an account',
+    ],
+    tags: ['JavaScript', 'Python', 'Postgres', 'Vercel'],
+    category: 'Side projects',
+    repo: GH + 'nihongo',
+    status: 'In progress',
+    year: '2026',
+    pt: {
+      summary: "Plataforma de estudo do meu curso de japonês (Minna no Nihongo): aulas, atividades e prática acompanhada pelo professor, rodando ao vivo no navegador.",
+      description: "A plataforma de estudo e prática dentro das minhas aulas de japonês, seguindo o Minna no Nihongo I. Os alunos praticam hiragana, katakana (com a ordem dos traços animada), vocabulário das lições 1 a 25 e partículas, com repetição espaçada. A área do professor tem turmas com o link da aula e do grupo no Discord, atividades, tarefas e provas com notas, e cronograma de aulas; cada resposta da prática fica na conta do aluno, então o professor vê quem praticou, o que cada turma mais erra e quantas palavras cada aluno domina por lição. API em Python na Vercel com Postgres, senha temporária que precisa ser trocada antes de tudo e limite de tentativas de login guardado no banco. As contas são só para os meus alunos, então a janela ao vivo abre na tela de entrada; \"Estudar sem entrar\" abre a prática para qualquer pessoa, guardada só no seu navegador.",
+      highlights: [
+        "Respostas da prática salvas por aluno e visíveis ao professor, por turma e por lição",
+        "Turmas, atividades, notas e cronograma de aulas com links da aula e do Discord",
+        "Repetição espaçada de kana, vocabulário e partículas, também sem conta",
+      ],
+    },
+    demo: { url: 'https://nihongo-theta-seven.vercel.app/', embed: true },
+  },
+  {
     slug: 'mud',
     title: 'MUD (Ashwake)',
     summary: 'Multiplayer text RPG engine: the engine owns the rules, the AI only narrates.',

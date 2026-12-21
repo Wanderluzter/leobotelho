@@ -332,26 +332,6 @@ export const projects: Project[] = [
       ],
     },
   },
-  {
-    slug: 'nihongo',
-    title: 'Nihongo',
-    summary: 'Desktop app to study Japanese based on Minna no Nihongo I.',
-    description: 'A desktop app for studying Japanese, following the Minna no Nihongo I textbook, packaged with Tauri.',
-    highlights: ['Organised by the lessons of Minna no Nihongo I', 'Runs as a desktop app with Tauri'],
-    tags: ['Tauri', 'Rust', 'JavaScript'],
-    category: 'Side projects',
-    repo: GH + 'nihongo',
-    status: 'Prototype',
-    year: '2026',
-    pt: {
-      summary: "App desktop para estudar japonês com base no Minna no Nihongo I.",
-      description: "App desktop para estudar japonês, seguindo o livro Minna no Nihongo I, empacotado com Tauri.",
-      highlights: [
-        "Organizado pelas lições do Minna no Nihongo I",
-        "Roda como app desktop com Tauri",
-      ],
-    },
-  },
 ];
 
 export const categories: ProjectCategory[] = ['Data & ML', 'AI apps', 'Side projects'];

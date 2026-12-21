@@ -1,6 +1,7 @@
 'use client';
 
 import ProjectsGrid from './ProjectsGrid';
+import Showcase from './Showcase';
 import { useLang } from '../i18n/LanguageProvider';
 
 export default function ProjectsPage() {
@@ -18,6 +19,8 @@ export default function ProjectsPage() {
             {t.projects.intro}
           </p>
         </div>
+
+        <Showcase />
 
         <ProjectsGrid />
       </div>

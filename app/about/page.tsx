@@ -3,6 +3,7 @@
 
 import CountUp from '../components/CountUp';
 import Reveal from '../components/Reveal';
+import PersonaInvite from '../components/PersonaInvite';
 import { projects } from '../projects/data';
 import { useLang } from '../i18n/LanguageProvider';
 
@@ -78,6 +79,9 @@ export default function About() {
             </div>
           ))}
         </Reveal>
+
+        {/* Persona: um convite para conhecer o Leo pelo que ele escreve */}
+        <PersonaInvite />
 
         {/* Skills */}
         <div className="mb-24">

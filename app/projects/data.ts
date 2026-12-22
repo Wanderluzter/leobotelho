@@ -1,3 +1,5 @@
+import { PERSONA_URL } from '../persona';
+
 export type ProjectCategory = 'Data & ML' | 'AI apps' | 'Side projects';
 export type ProjectStatus = 'Completed' | 'In progress' | 'Prototype';
 
@@ -314,24 +316,31 @@ export const projects: Project[] = [
   {
     slug: 'persona',
     title: 'Persona',
-    summary: 'Personal blog with a block-based post editor and an admin studio.',
+    summary: 'My writing app: a personal blog I write in from my computer or phone, with a block editor and login only for me.',
     description:
-      'A personal blog with a landing page, a post list with filters and a page per post. Posts are built from blocks (text, image, gallery, video, quote, code, columns, button, HTML) and each post has its own style. Includes an admin studio behind login, RSS and a sitemap.',
-    highlights: ['Block-based post editor', 'Admin studio with authentication', 'RSS feed and sitemap'],
-    tags: ['Next.js', 'Prisma', 'NextAuth', 'Tailwind'],
+      'Where I write and publish. A landing page, a post list with filters and a page per post, built from blocks (text, image, gallery, video, quote, code, columns, button, HTML), each post with its own style. Only I can write: the studio sits behind a Supabase Auth login limited to one email, with a temporary password changed at first sign-in and a cap on failed attempts. Posts live in Supabase Postgres through Prisma, with row-level security closing the public API, and images and videos go straight to Supabase Storage with signed upload URLs. It installs on a phone as an app that opens in the studio and keeps the draft on the device while I type. A small embeddable page shows the latest posts on my About page.',
+    highlights: [
+      'Installable on the phone, with drafts kept on the device',
+      'Login only for me: Supabase Auth, temporary password, attempt limit',
+      'Block-based post editor with per-post styles',
+      'Embedded on my About page',
+    ],
+    tags: ['Next.js', 'Supabase', 'Prisma', 'PWA', 'Tailwind'],
     category: 'Side projects',
     repo: GH + 'persona',
-    status: 'Prototype',
+    status: 'In progress',
     year: '2026',
     pt: {
-      summary: "Blog pessoal com editor de posts em blocos e um estúdio de administração.",
-      description: "Blog pessoal com página inicial, lista de posts com filtros e uma página por post. Os posts são montados com blocos (texto, imagem, galeria, vídeo, citação, código, colunas, botão, HTML) e cada post tem estilo próprio. Inclui estúdio de administração com login, RSS e sitemap.",
+      summary: 'Meu app de escrita: um blog pessoal onde escrevo do computador ou do celular, com editor em blocos e login só meu.',
+      description: 'Onde escrevo e publico. Página inicial, lista de posts com filtros e uma página por post, montada com blocos (texto, imagem, galeria, vídeo, citação, código, colunas, botão, HTML), cada post com estilo próprio. Só eu escrevo: o estúdio fica atrás de um login do Supabase Auth limitado a um e-mail, com senha temporária trocada no primeiro acesso e limite de tentativas erradas. Os posts ficam no Postgres do Supabase via Prisma, com RLS fechando a API pública, e imagens e vídeos vão direto para o Supabase Storage com URLs assinadas. Instala no celular como app que abre no estúdio e guarda o rascunho no aparelho enquanto escrevo. Uma página pequena para embutir mostra os últimos posts na minha página Sobre mim.',
       highlights: [
-        "Editor de posts em blocos",
-        "Estúdio de administração com autenticação",
-        "Feed RSS e sitemap",
+        'Instalável no celular, com rascunho guardado no aparelho',
+        'Login só meu: Supabase Auth, senha temporária, limite de tentativas',
+        'Editor de posts em blocos com estilo por post',
+        'Embutido na minha página Sobre mim',
       ],
     },
+    ...(PERSONA_URL ? { demo: { url: PERSONA_URL, embed: true } } : {}),
   },
 ];
 

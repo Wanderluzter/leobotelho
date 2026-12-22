@@ -104,6 +104,12 @@ const en = {
       { year: '2025', title: 'Technical Assistant III – DETRAN-SP', text: 'Data and AI: unified databases, Databricks dashboards, ML models and RAG solutions.' },
       { year: '2025', title: 'Systems Analysis and Development – FIAP', text: 'Technologist degree, completed in December 2025.' },
     ],
+    persona: {
+      eyebrow: '// In my own words',
+      title: 'An invitation to know me',
+      text: "Persona is where I write: what I'm learning, building and thinking about. The latest posts are below, straight from the app.",
+      open: 'Open Persona',
+    },
   },
   contact: {
     eyebrow: '// Say hello',
@@ -231,6 +237,12 @@ const pt: Dict = {
       { year: '2025', title: 'Assistente Técnico III – DETRAN-SP', text: 'Dados e IA: bases unificadas, dashboards no Databricks, modelos de ML e soluções de RAG.' },
       { year: '2025', title: 'Análise e Desenvolvimento de Sistemas – FIAP', text: 'Curso tecnólogo, concluído em dezembro de 2025.' },
     ],
+    persona: {
+      eyebrow: '// Nas minhas palavras',
+      title: 'Um convite para me conhecer',
+      text: 'O Persona é onde eu escrevo: o que ando aprendendo, construindo e pensando. Os textos mais recentes estão aqui embaixo, direto do app.',
+      open: 'Abrir o Persona',
+    },
   },
   contact: {
     eyebrow: '// Diga oi',

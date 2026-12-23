@@ -37,3 +37,5 @@ demo: { url: 'https://meu-app.vercel.app', embed: true },
 - `embed: false`: aparece só o botão de abrir em nova aba. Use quando o site do app não permite ser embutido (o app fica em branco dentro da janela).
 
 O card do projeto ganha o selo "Demo ao vivo" automaticamente.
+
+Os projetos de Dados & ML pegam o endereço de `app/projects/demos.ts`, que lê uma variável por projeto (`NEXT_PUBLIC_DEMO_NPS_URL`, `NEXT_PUBLIC_DEMO_ALFABETIZACAO_PIPELINE_URL`, `NEXT_PUBLIC_DEMO_ALFABETIZACAO_PREVISAO_URL`, `NEXT_PUBLIC_DEMO_RAG_URL` e `NEXT_PUBLIC_DEMO_PASSOS_MAGICOS_URL`). Defina-as na Vercel do portfólio e faça um novo deploy, ou escreva o endereço direto no arquivo. Sem endereço, o projeto aparece sem a demo.

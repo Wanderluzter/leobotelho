@@ -1,4 +1,5 @@
 import { PERSONA_URL } from '../persona';
+import { demoFor } from './demos';
 
 export type ProjectCategory = 'Data & ML' | 'AI apps' | 'Side projects';
 export type ProjectStatus = 'Completed' | 'In progress' | 'Prototype';
@@ -51,11 +52,41 @@ const GH = 'https://github.com/Wanderluzter/';
 
 export const projects: Project[] = [
   {
+    slug: 'passos-magicos',
+    title: 'Passos Mágicos: Pedra Drop Risk',
+    summary: 'MLOps pipeline on Databricks that flags which students are likely to drop a Pedra level next year, served on a Model Serving endpoint.',
+    description:
+      'Datathon of the FIAP Tech Challenge 5, with data from the Passos Mágicos association. Right after the yearly PEDE assessment closes, the model flags which students have a higher chance of dropping to a lower Pedra level (Quartzo, Ágata, Ametista, Topázio) the next year, so the team can plan preventive support. The full cycle runs on Databricks Free Edition: bronze, silver and gold Delta tables, leak-free student-year pairs, temporal validation, MLflow tracking, a quality gate fixed before training, Unity Catalog registry, a Model Serving endpoint and prediction monitoring. The trained candidates (logistic regression and gradient boosting) failed the gate against the distance-to-cut baseline on validation, so the served version is that rule, and the rejected model stays registered only for traceability. The live demo runs the served rule in the browser, with synthetic examples and aggregate metrics only: no student data and no call to Databricks. The page is in Portuguese.',
+    highlights: [
+      'Quality gate set before training; candidates rejected, the winning baseline is what gets served',
+      'Temporal validation (2022→23 train, 2023→24 validation, 2024→25 test) with PR-AUC as the main metric',
+      'Unity Catalog registry, Model Serving endpoint with input validation, and prediction monitoring',
+      'Browser simulator of the served rule, checked against the Python implementation',
+    ],
+    tags: ['Databricks', 'MLflow', 'Unity Catalog', 'Model Serving', 'scikit-learn', 'Delta Lake'],
+    category: 'Data & ML',
+    repo: GH + 'passos-magicos-mlops',
+    status: 'In progress',
+    year: '2026',
+    pt: {
+      title: 'Passos Mágicos: risco de queda de Pedra',
+      summary: 'Pipeline de MLOps na Databricks que aponta quais alunos têm mais chance de cair de Pedra no ano seguinte, servido num endpoint de Model Serving.',
+      description: 'Datathon do Tech Challenge 5 da FIAP, com dados da Associação Passos Mágicos. Logo após o fechamento do PEDE, o modelo aponta quais alunos têm mais chance de cair para uma Pedra inferior (Quartzo, Ágata, Ametista, Topázio) no ano seguinte, para a equipe planejar acompanhamento preventivo. O ciclo completo roda na Databricks Free Edition: tabelas Delta bronze, silver e gold, pares aluno-ano sem vazamento, validação temporal, tracking no MLflow, quality gate fixado antes do treino, registro no Unity Catalog, endpoint de Model Serving e monitoramento das previsões. Os candidatos treinados (regressão logística e gradient boosting) foram reprovados no gate contra o baseline da distância ao corte na validação, então a versão servida é essa regra, e o modelo reprovado fica registrado só para rastreabilidade. A demo ao vivo roda a regra servida no navegador, com exemplos sintéticos e métricas agregadas: nenhum dado de aluno e nenhuma chamada à Databricks.',
+      highlights: [
+        'Quality gate fixado antes do treino; candidatos reprovados, e o baseline vencedor é o que vai para produção',
+        'Validação temporal (treino 2022→23, validação 2023→24, teste 2024→25) com PR-AUC como métrica principal',
+        'Registro no Unity Catalog, endpoint de Model Serving com validação de entrada e monitoramento',
+        'Simulador da regra servida no navegador, conferido contra a implementação em Python',
+      ],
+    },
+    ...demoFor('passos-magicos'),
+  },
+  {
     slug: 'customer-voice-rag',
     title: 'Customer Voice Analytics (RAG)',
     summary: 'Managers ask questions in plain language and get answers grounded in ~99k real e-commerce reviews.',
     description:
-      'A question-and-answer tool over about 99,000 customer reviews from the Olist e-commerce dataset. Answers come only from real reviews, using retrieval-augmented generation (RAG), and the quality of the answers is evaluated. FIAP Tech Challenge.',
+      'A question-and-answer tool over about 99,000 customer reviews from the Olist e-commerce dataset. Answers come only from real reviews, using retrieval-augmented generation (RAG), and the quality of the answers is evaluated. FIAP Tech Challenge. The search, the vector index and the LLM need a server, so the live demo opens the recorded answers of the full pipeline for the example questions, with evidence and citations, plus the dashboard over the whole base; new questions need the app running with its API. The app is in Portuguese.',
     highlights: [
       'Retrieval over ~99k reviews, so every answer is grounded in real customer text',
       'Natural-language questions aimed at non-technical managers',
@@ -68,13 +99,14 @@ export const projects: Project[] = [
     year: '2026',
     pt: {
       summary: "Gestores fazem perguntas em linguagem natural e recebem respostas baseadas em ~99 mil avaliações reais de e-commerce.",
-      description: "Ferramenta de perguntas e respostas sobre cerca de 99 mil avaliações de clientes do dataset de e-commerce da Olist. As respostas vêm apenas de avaliações reais, usando geração aumentada por recuperação (RAG), e a qualidade das respostas é avaliada. Tech Challenge da FIAP.",
+      description: "Ferramenta de perguntas e respostas sobre cerca de 99 mil avaliações de clientes do dataset de e-commerce da Olist. As respostas vêm apenas de avaliações reais, usando geração aumentada por recuperação (RAG), e a qualidade das respostas é avaliada. Tech Challenge da FIAP. A busca, o índice vetorial e o LLM precisam de servidor, então a demo ao vivo abre as respostas gravadas do pipeline completo para as perguntas de exemplo, com evidências e citações, além do dashboard sobre a base inteira; perguntas novas precisam do app rodando com a API.",
       highlights: [
         "Recuperação sobre ~99 mil avaliações, então toda resposta se apoia em texto real de clientes",
         "Perguntas em linguagem natural, pensadas para gestores não técnicos",
         "Avaliação da qualidade das respostas",
       ],
     },
+    ...demoFor('customer-voice-rag'),
   },
   {
     slug: 'predictive-nps',
@@ -102,6 +134,7 @@ export const projects: Project[] = [
         "Achados traduzidos em recomendações de negócio",
       ],
     },
+    ...demoFor('predictive-nps'),
   },
   {
     slug: 'literacy-data-pipeline',
@@ -129,6 +162,7 @@ export const projects: Project[] = [
         "Monitoramento e controle de custos",
       ],
     },
+    ...demoFor('literacy-data-pipeline'),
   },
   {
     slug: 'literacy-prediction',
@@ -151,6 +185,7 @@ export const projects: Project[] = [
         "Modelo supervisionado feito com scikit-learn",
       ],
     },
+    ...demoFor('literacy-prediction'),
   },
   {
     slug: 'neos',
